@@ -103,21 +103,21 @@ export default function Navbar() {
             {/* Language switcher */}
             <div className="relative group/lang">
               <button className="flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-all duration-200">
-                <span>{locale === 'en' ? '🇬🇧' : '🇺🇦'}</span>
-                {locale === 'en' ? 'EN' : 'UA'}
+                <span>🇺🇦</span>
+                UA
                 <svg className="w-3 h-3 opacity-50 transition-transform duration-200 group-hover/lang:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
               <div className="absolute top-full left-0 mt-1.5 w-28 bg-[#0f1420] border border-white/10 rounded-xl shadow-2xl overflow-hidden opacity-0 invisible group-hover/lang:opacity-100 group-hover/lang:visible transition-all duration-200 z-50">
-                <button onClick={switchLocale} className={clsx('w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium transition-colors', locale === 'en' ? 'text-white' : 'text-white/45 hover:text-white hover:bg-white/5')}>
+                <div className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-white/20 cursor-not-allowed">
                   <span>🇬🇧</span> EN
-                  {locale === 'en' && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#315EFB]" />}
-                </button>
-                <button onClick={switchLocale} className={clsx('w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium transition-colors', locale === 'ua' ? 'text-white' : 'text-white/45 hover:text-white hover:bg-white/5')}>
+                  <span className="ml-auto text-[10px] text-white/20">скоро</span>
+                </div>
+                <div className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-white">
                   <span>🇺🇦</span> UA
-                  {locale === 'ua' && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#315EFB]" />}
-                </button>
+                  <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#315EFB]" />
+                </div>
                 <div className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-white/20 cursor-not-allowed border-t border-white/5">
                   <span>🇷🇺</span> RU
                   <span className="ml-auto text-[10px] text-white/20">скоро</span>
@@ -269,8 +269,6 @@ export default function Navbar() {
 
 function MobileLangDropdown({ locale, switchLocale }: { locale: string; switchLocale: () => void }) {
   const [open, setOpen] = useState(false)
-  const current = locale === 'en' ? { flag: '🇬🇧', label: 'English' } : { flag: '🇺🇦', label: 'Українська' }
-  const other   = locale === 'en' ? { flag: '🇺🇦', label: 'Українська' } : { flag: '🇬🇧', label: 'English' }
 
   return (
     <div className="px-1">
@@ -279,8 +277,8 @@ function MobileLangDropdown({ locale, switchLocale }: { locale: string; switchLo
         className="w-full flex items-center justify-between px-3.5 py-3 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-white transition-colors"
       >
         <span className="flex items-center gap-2.5">
-          <span>{current.flag}</span>
-          {current.label}
+          <span>🇺🇦</span>
+          Українська
         </span>
         <svg className={clsx('w-4 h-4 text-white/40 transition-transform duration-200', open && 'rotate-180')} fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7"/>
@@ -288,13 +286,10 @@ function MobileLangDropdown({ locale, switchLocale }: { locale: string; switchLo
       </button>
       {open && (
         <>
-          <button
-            onClick={() => { setOpen(false); switchLocale() }}
-            className="w-full flex items-center gap-2.5 px-3.5 py-3 mt-1 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-white/55 hover:text-white transition-colors"
-          >
-            <span>{other.flag}</span>
-            {other.label}
-          </button>
+          <div className="w-full flex items-center gap-2.5 px-3.5 py-3 mt-1 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-white/20 cursor-not-allowed">
+            <span>🇬🇧</span> English
+            <span className="ml-auto text-[10px] text-white/20">скоро</span>
+          </div>
           <div className="w-full flex items-center gap-2.5 px-3.5 py-3 mt-1 rounded-lg bg-white/5 border border-white/10 text-sm font-medium text-white/20 cursor-not-allowed">
             <span>🇷🇺</span> Русский
             <span className="ml-auto text-[10px] text-white/20">скоро</span>
