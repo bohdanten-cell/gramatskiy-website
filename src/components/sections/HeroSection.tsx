@@ -28,7 +28,7 @@ export default function HeroSection() {
       </div>
 
       {/* ── CONTENT ──────────────────────────────────────────── */}
-      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-36 pb-36 lg:pt-16 lg:pb-40">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-36 pb-52 lg:pt-16 lg:pb-40">
         <div className="max-w-2xl lg:max-w-4xl lg:mx-auto lg:text-center">
 
           {/* Overline */}

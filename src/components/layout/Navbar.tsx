@@ -68,7 +68,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
-          <Link href={localePath('/')} className="flex items-center gap-3 flex-shrink-0">
+          <Link href={localePath('/')} onClick={(e) => { if (pathname === '/' || pathname === '/ua') { e.preventDefault(); window.location.reload() } }} className="flex items-center gap-3 flex-shrink-0">
             <img src="/Logo.svg" alt="Gramatskiy & Partners" className="w-10 h-10 object-contain -mt-2" />
             <div>
               <div className={clsx('font-bold text-sm leading-tight tracking-tight transition-colors duration-500', logoName)}>
