@@ -19,8 +19,23 @@ export default function AwardsSection() {
           <div className="h-px flex-1 bg-gray-100" />
         </div>
 
-        <div className="rounded-xl overflow-hidden border border-gray-100">
-          <div className="grid grid-cols-3 lg:grid-cols-7 gap-px bg-gray-100">
+        {/* Mobile: marquee */}
+        <div className="block md:hidden overflow-hidden">
+          <div className="flex gap-3 animate-marquee">
+            {[...awards, ...awards].map((src, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 w-28 h-28 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3"
+              >
+                <img src={src} alt="" className="w-full h-full object-contain" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: grid */}
+        <div className="hidden md:block rounded-xl overflow-hidden border border-gray-100">
+          <div className="grid grid-cols-7 gap-px bg-gray-100">
             {awards.map((src, i) => (
               <div
                 key={i}
@@ -32,10 +47,6 @@ export default function AwardsSection() {
                   className="w-full h-full object-contain transition-all duration-300"
                 />
               </div>
-            ))}
-            {/* Fill empty cells to complete the 3×3 grid */}
-            {Array.from({ length: (3 - (awards.length % 3)) % 3 }).map((_, i) => (
-              <div key={`empty-${i}`} className="bg-white aspect-square lg:hidden" />
             ))}
           </div>
         </div>
